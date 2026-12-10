@@ -36,6 +36,7 @@ export interface IUserRepository {
   recordLoginFailure(id: string, attempts: number, lockedUntil: Date | null): Promise<void>
   recordLoginSuccess(id: string, at: Date): Promise<User | null>
   updatePassword(id: string, passwordHash: string, at: Date): Promise<User | null>
+  updatePasswordHash(id: string, passwordHash: string): Promise<void>
   bumpAuthVersion(id: string): Promise<User | null>
   list(input: ListUsersInput): Promise<{ rows: User[]; count: number }>
   countActiveAdmins(): Promise<number>
@@ -103,6 +104,10 @@ export class UserRepository implements IUserRepository {
       lockedUntil: null,
       authVersion: user.authVersion + 1,
     })
+  }
+
+  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+    await User.update({ passwordHash }, { where: { id } })
   }
 
   async bumpAuthVersion(id: string): Promise<User | null> {

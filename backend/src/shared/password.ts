@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt'
 
-const HASH_ROUNDS = 12
+const HASH_ROUNDS = 10
 
 export function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, HASH_ROUNDS)
@@ -8,4 +8,12 @@ export function hashPassword(password: string): Promise<string> {
 
 export function verifyPassword(password: string, hash: string): Promise<boolean> {
   return bcrypt.compare(password, hash)
+}
+
+export function passwordNeedsRehash(hash: string): boolean {
+  try {
+    return bcrypt.getRounds(hash) > HASH_ROUNDS
+  } catch {
+    return false
+  }
 }

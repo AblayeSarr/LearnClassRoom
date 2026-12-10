@@ -9,7 +9,7 @@ import {
   NotFoundError,
   UnauthorizedError,
 } from '../../shared/errors.js'
-import { hashPassword, verifyPassword } from '../../shared/password.js'
+import { hashPassword, passwordNeedsRehash, verifyPassword } from '../../shared/password.js'
 import {
   generateOpaqueToken,
   hashText,
@@ -118,6 +118,11 @@ export class AuthService {
         })
       }
       throw new UnauthorizedError('Email ou mot de passe incorrect.', 'INVALID_CREDENTIALS')
+    }
+
+    // Re-hash transparent : met les comptes existants au niveau de coût courant.
+    if (passwordNeedsRehash(user.passwordHash)) {
+      await this.users.updatePasswordHash(user.id, await hashPassword(input.password))
     }
 
     const updatedUser = (await this.users.recordLoginSuccess(user.id, now)) ?? user

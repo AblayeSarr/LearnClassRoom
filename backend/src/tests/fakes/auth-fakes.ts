@@ -127,6 +127,11 @@ export class InMemoryUserRepository implements IUserRepository {
     return user
   }
 
+  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+    const user = await this.findById(id)
+    if (user) user.set({ passwordHash })
+  }
+
   async bumpAuthVersion(id: string): Promise<User | null> {
     const user = await this.findById(id)
     if (user) user.set({ authVersion: user.authVersion + 1 })
