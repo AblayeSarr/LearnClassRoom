@@ -49,12 +49,18 @@ services:
       - key: MAIL_HOST
         sync: false
       - key: MAIL_PORT
-        value: "587"
+        value: "2525"
       - key: MAIL_SECURE
         value: "false"
       - key: MAIL_USER
         sync: false
       - key: MAIL_PASSWORD
+        sync: false
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
         sync: false
       - key: RATE_LIMIT_WINDOW_MS
         value: "60000"
