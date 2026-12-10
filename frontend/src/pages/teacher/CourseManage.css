@@ -1,0 +1,110 @@
+.teacher-manage {
+  display: grid;
+  gap: 20px;
+}
+
+.teacher-manage__toolbar {
+  justify-content: space-between;
+}
+
+.teacher-manage__search {
+  max-width: 360px;
+}
+
+.teacher-manage__panel {
+  padding: 8px;
+}
+
+.teacher-manage__table-wrapper {
+  border: none;
+}
+
+.teacher-manage__table {
+  min-width: 760px;
+}
+
+.teacher-manage__course {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+}
+
+.teacher-manage__course-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.teacher-manage__course strong,
+.teacher-manage__course small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teacher-manage__course strong {
+  font-size: 13px;
+}
+
+.teacher-manage__course small {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.teacher-manage__level {
+  text-transform: capitalize;
+  color: var(--text-muted);
+}
+
+.teacher-manage__date {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.teacher-manage__actions {
+  justify-content: flex-end;
+}
+
+.teacher-manage__skeleton-cell {
+  display: grid;
+  gap: 8px;
+}
+
+.teacher-manage__loading {
+  padding: 8px;
+}
+
+.teacher-manage__state {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 24px;
+}
+
+.teacher-manage__state .alert {
+  width: 100%;
+}
+
+.teacher-manage__form {
+  display: grid;
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .teacher-manage__toolbar .search-bar {
+    max-width: none;
+    width: 100%;
+  }
+
+  .teacher-manage__toolbar .segmented {
+    width: 100%;
+  }
+}

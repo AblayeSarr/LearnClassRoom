@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.save
+.env.bak
+coverage/
+*.log
+livekit/livekit.yaml
+livekit/*.bak
+
+# Fichiers sensibles
+.vscode/codelapse-connection.json
+*.pem
+*.key
+
+# Fichiers temporaires
+.DS_Store

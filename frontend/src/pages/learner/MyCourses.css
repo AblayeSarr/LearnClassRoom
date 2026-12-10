@@ -1,0 +1,115 @@
+.learner-my-courses__toolbar {
+  justify-content: space-between;
+}
+
+.learner-my-courses__search {
+  flex: 1;
+  max-width: 340px;
+}
+
+.learner-my-courses__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.learner-my-courses__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.learner-my-courses__card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.learner-my-courses__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.learner-my-courses__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.learner-my-courses__title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  min-height: 44px;
+}
+
+.learner-my-courses__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: -8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.learner-my-courses__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary-600);
+}
+
+.learner-my-courses__link:hover {
+  gap: 11px;
+}
+
+.learner-my-courses__skeleton {
+  display: grid;
+  gap: 14px;
+}
+
+.learner-my-courses__state {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 24px;
+}
+
+.learner-my-courses__state .alert {
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .learner-my-courses__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .learner-my-courses__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learner-my-courses__toolbar .segmented {
+    width: 100%;
+  }
+
+  .learner-my-courses__count {
+    margin-left: 0;
+  }
+}

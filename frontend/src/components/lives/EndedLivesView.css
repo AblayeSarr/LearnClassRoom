@@ -1,0 +1,206 @@
+.ended-lives {
+  display: grid;
+  gap: 20px;
+}
+
+.ended-lives__toolbar {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ended-lives__search {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.ended-lives__sort {
+  min-width: 170px;
+}
+
+.ended-lives__summary {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ended-lives__table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ended-lives__table th,
+.ended-lives__table td {
+  vertical-align: middle;
+}
+
+.ended-lives__title {
+  font-weight: 600;
+}
+
+.ended-lives__course,
+.ended-lives__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.ended-lives__state {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 24px;
+}
+
+.ended-lives__state .alert {
+  width: 100%;
+}
+
+.ended-lives__row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ended-lives__row:hover,
+.ended-lives__row:focus-visible {
+  background: var(--surface-2);
+}
+
+.ended-lives__row:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: -2px;
+}
+
+.ended-lives__row--selected {
+  background: var(--primary-50);
+}
+
+.ended-lives__chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.ended-lives__chevron--open {
+  transform: rotate(180deg);
+}
+
+.ended-lives__details {
+  display: grid;
+  gap: 18px;
+}
+
+.ended-lives__details-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ended-lives__details-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-600);
+}
+
+.ended-lives__details-title {
+  margin: 4px 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.ended-lives__details-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.ended-lives__details-loading,
+.ended-lives__details-error {
+  display: grid;
+  gap: 16px;
+}
+
+.ended-lives__details-error {
+  justify-items: start;
+}
+
+.ended-lives__details-error .alert {
+  width: 100%;
+}
+
+.ended-lives__detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.ended-lives__detail {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.ended-lives__detail-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ended-lives__detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ended-lives__participants {
+  display: grid;
+  gap: 12px;
+}
+
+.ended-lives__participants-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ended-lives__participants-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ended-lives__participant {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ended-lives__muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .ended-lives__summary {
+    margin-left: 0;
+  }
+
+  .ended-lives__details-head {
+    flex-direction: column;
+  }
+}

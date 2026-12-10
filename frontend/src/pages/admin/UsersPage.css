@@ -1,0 +1,166 @@
+.admin-users__notice {
+  margin-bottom: 20px;
+}
+
+.admin-users__toolbar-card {
+  margin-bottom: 20px;
+}
+
+.admin-users__toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-users__search {
+  flex: 1;
+  min-width: 240px;
+}
+
+.admin-users__filter {
+  min-width: 170px;
+}
+
+.admin-users__filter .field__label {
+  display: none;
+}
+
+.admin-users__error {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-users__table-card {
+  overflow: hidden;
+}
+
+.admin-users__loading {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+}
+
+.admin-users__table {
+  min-width: 980px;
+}
+
+.admin-users__user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.admin-users__avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.admin-users__user-meta {
+  min-width: 0;
+}
+
+.admin-users__name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.admin-users__email {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.admin-users__role-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-users__role-select {
+  min-width: 150px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.admin-users__hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-users__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.admin-users__date {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.admin-users__actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-users__pagination {
+  padding: 8px 20px 20px;
+}
+
+.admin-users__form {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-users__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-users__checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.admin-users__checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-600);
+}
+
+.admin-users__event-type {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .admin-users__form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-users__filter,
+  .admin-users__search {
+    min-width: 100%;
+  }
+}

@@ -1,0 +1,119 @@
+.learner-lives {
+  display: grid;
+  gap: 20px;
+}
+
+.learner-lives__toolbar {
+  justify-content: space-between;
+}
+
+.learner-lives__count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.learner-lives__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.learner-lives__state {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 24px;
+}
+
+.learner-lives__state .alert {
+  width: 100%;
+}
+
+.learner-lives__skeleton {
+  display: grid;
+  gap: 14px;
+}
+
+.learner-live-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.learner-live-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.learner-live-card__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+}
+
+.learner-live-card__icon--live {
+  background: var(--success-50);
+  color: var(--success-600);
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.08);
+}
+
+.learner-live-card__icon--ended {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+
+.learner-live-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.learner-live-card__course {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: -6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.learner-live-card__meta {
+  display: grid;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.learner-live-card__meta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.learner-live-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.learner-live-card__actions .icon-btn {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .learner-lives__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .learner-lives__toolbar .segmented {
+    width: 100%;
+  }
+}
