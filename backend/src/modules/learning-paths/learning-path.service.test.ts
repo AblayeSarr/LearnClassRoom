@@ -38,6 +38,7 @@ describe('LearningPathService', () => {
     findAll: vi.fn(),
     findBySlug: vi.fn(),
     findCourses: vi.fn(),
+    findCoursesByPathIds: vi.fn(),
   }
 
   let service: LearningPathService
@@ -50,6 +51,20 @@ describe('LearningPathService', () => {
     paths.findCourses.mockResolvedValue([
       { course: publishedCourse, position: 1, isRequired: true },
       { course: draftCourse, position: 2, isRequired: true },
+    ])
+    paths.findCoursesByPathIds.mockResolvedValue([
+      {
+        learningPathId: 'path-1',
+        course: publishedCourse,
+        position: 1,
+        isRequired: true,
+      },
+      {
+        learningPathId: 'path-1',
+        course: draftCourse,
+        position: 2,
+        isRequired: true,
+      },
     ])
 
     service = new LearningPathService(

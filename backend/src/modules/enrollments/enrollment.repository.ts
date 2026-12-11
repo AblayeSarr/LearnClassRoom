@@ -172,10 +172,12 @@ export class EnrollmentRepository implements IEnrollmentRepository {
             {
               model: CourseModule,
               as: 'modules',
+              attributes: ['id', 'courseId', 'title', 'position'],
               include: [
                 {
                   model: Lesson,
                   as: 'lessons',
+                  attributes: ['id', 'moduleId', 'title', 'position'],
                 },
               ],
             },
