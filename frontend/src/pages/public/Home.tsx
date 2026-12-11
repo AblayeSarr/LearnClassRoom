@@ -34,7 +34,7 @@ import {
   Skeleton,
   StatCard,
 } from '../../components/ui'
-import type { Course, CourseLevel } from '../../entities/course'
+import type { Course, CourseDomain, CourseLevel } from '../../entities/course'
 import { getCourses } from '../../services/course.service'
 import './Home.css'
 
@@ -68,11 +68,11 @@ const STEPS: Array<{ title: string; description: string; icon: ReactNode }> = [
   },
 ]
 
-const CATEGORIES: Array<{ label: string; search: string; icon: ReactNode }> = [
-  { label: 'Développement web', search: 'développement', icon: <DoodleCode size={26} /> },
-  { label: 'Data & IA', search: 'data', icon: <DoodleDatabase size={26} /> },
-  { label: 'Design & UX', search: 'design', icon: <DoodlePalette size={26} /> },
-  { label: 'Productivité', search: 'productivité', icon: <DoodleLightbulb size={26} /> },
+const CATEGORIES: Array<{ label: string; domain: CourseDomain; icon: ReactNode }> = [
+  { label: 'Développement web', domain: 'web', icon: <DoodleCode size={26} /> },
+  { label: 'Data & IA', domain: 'data', icon: <DoodleDatabase size={26} /> },
+  { label: 'Design & UX', domain: 'design', icon: <DoodlePalette size={26} /> },
+  { label: 'Productivité', domain: 'productivite', icon: <DoodleLightbulb size={26} /> },
 ]
 
 function estimatedHours(course: Course): number {
@@ -340,7 +340,7 @@ export function Home() {
           {CATEGORIES.map((category) => (
             <Link
               key={category.label}
-              to={`/courses?search=${encodeURIComponent(category.search)}`}
+              to={`/courses?domain=${category.domain}`}
               className="home-category"
             >
               <span className="home-category__icon" aria-hidden="true">{category.icon}</span>

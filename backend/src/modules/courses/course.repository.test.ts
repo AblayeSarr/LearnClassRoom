@@ -68,19 +68,23 @@ describe('CourseRepository', () => {
       expect(findAndCountAllSpy).toHaveBeenCalledWith(
         expect.objectContaining({
           where: {
-            status: 'draft',
-            level: 'beginner',
-            creatorId: 'teacher-1',
-            [Op.or]: [
+            [Op.and]: [
+              { status: 'draft' },
+              { level: 'beginner' },
+              { creatorId: 'teacher-1' },
               {
-                title: {
-                  [Op.like]: '%JavaScript%',
-                },
-              },
-              {
-                description: {
-                  [Op.like]: '%JavaScript%',
-                },
+                [Op.or]: [
+                  {
+                    title: {
+                      [Op.like]: '%JavaScript%',
+                    },
+                  },
+                  {
+                    description: {
+                      [Op.like]: '%JavaScript%',
+                    },
+                  },
+                ],
               },
             ],
           },
@@ -89,6 +93,23 @@ describe('CourseRepository', () => {
           order: [['createdAt', 'DESC']],
         }),
       )
+    })
+
+    it('doit appliquer le filtre par domaine', async () => {
+      const findAndCountAllSpy = vi
+        .spyOn(Course, 'findAndCountAll')
+        .mockResolvedValue({
+          rows: [],
+          count: 0,
+        } as never)
+
+      await repository.list({ page: 1, perPage: 20, domain: 'data' })
+
+      const options = findAndCountAllSpy.mock.calls[0]?.[0]
+
+      expect(options?.where).toEqual({
+        [Op.and]: [expect.anything()],
+      })
     })
   })
 

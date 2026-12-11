@@ -1,6 +1,7 @@
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced'
 export type CourseStatus = 'draft' | 'published' | 'archived'
 export type CourseTrack = 'frontend' | 'backend' | 'fullstack' | 'mobile'
+export type CourseDomain = 'web' | 'data' | 'design' | 'productivite'
 
 export interface CourseLearningPathSummary {
   id: string
@@ -68,6 +69,7 @@ export interface CourseFilters {
   level?: CourseLevel
   track?: CourseTrack
   technology?: string
+  domain?: CourseDomain
 }
 
 export interface ManagedCourseFilters {

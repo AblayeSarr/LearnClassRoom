@@ -5,6 +5,7 @@ import type {
   CourseStatus,
   CourseLevel,
   CourseTrack,
+  CourseDomain,
 } from './course.model.js'
 
 import type {
@@ -29,6 +30,7 @@ export const CourseController = {
       level?: CourseLevel
       track?: CourseTrack
       technology?: string
+      domain?: CourseDomain
     }
 
     return sendSuccess(
@@ -41,6 +43,7 @@ export const CourseController = {
         level: query.level,
         track: query.track,
         technology: query.technology,
+        domain: query.domain,
       }),
     )
   },
@@ -55,6 +58,7 @@ export const CourseController = {
       level?: CourseLevel
       track?: CourseTrack
       technology?: string
+      domain?: CourseDomain
     }
 
     return sendSuccess(
@@ -70,6 +74,7 @@ export const CourseController = {
           level: query.level,
           track: query.track,
           technology: query.technology,
+          domain: query.domain,
         },
       ),
     )

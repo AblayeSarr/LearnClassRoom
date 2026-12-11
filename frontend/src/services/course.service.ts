@@ -36,6 +36,7 @@ function buildParams(
   if ('technology' in filters && filters.technology) {
     params.set('technology', filters.technology)
   }
+  if ('domain' in filters && filters.domain) params.set('domain', filters.domain)
 
   for (const [key, value] of Object.entries(extra ?? {})) {
     params.set(key, value)

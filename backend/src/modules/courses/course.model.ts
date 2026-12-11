@@ -15,6 +15,7 @@ import { toStringArray } from '../../shared/string-array.js'
 export type CourseStatus = 'draft' | 'published' | 'archived'
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced'
 export type CourseTrack = 'frontend' | 'backend' | 'fullstack' | 'mobile'
+export type CourseDomain = 'web' | 'data' | 'design' | 'productivite'
 
 export class Course extends Model<
   InferAttributes<Course>,

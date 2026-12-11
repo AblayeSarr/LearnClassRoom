@@ -25,6 +25,7 @@ export const listCoursesSchema = z.object({
   level: z.enum(['beginner', 'intermediate', 'advanced']).optional(),
   track: z.enum(['frontend', 'backend', 'fullstack', 'mobile']).optional(),
   technology: z.string().trim().max(50).optional(),
+  domain: z.enum(['web', 'data', 'design', 'productivite']).optional(),
 })
 
 export const createCourseSchema = z.object({

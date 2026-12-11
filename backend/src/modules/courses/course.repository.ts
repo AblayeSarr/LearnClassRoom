@@ -10,6 +10,7 @@ import {
   type CourseStatus,
   type CourseLevel,
   type CourseTrack,
+  type CourseDomain,
 } from './course.model.js'
 import { CourseModule } from './course-module.model.js'
 import { Lesson } from './lesson.model.js'
@@ -43,6 +44,7 @@ export interface ListCoursesInput {
   level?: CourseLevel
   track?: CourseTrack
   technology?: string
+  domain?: CourseDomain
   creatorId?: string
 }
 
@@ -320,30 +322,76 @@ export class CourseRepository implements ICourseRepository {
   }
 
   private buildWhere(input: ListCoursesInput): WhereOptions {
+    const conditions: WhereOptions[] = []
+
+    if (input.status) conditions.push({ status: input.status })
+    if (input.level) conditions.push({ level: input.level })
+    if (input.creatorId) conditions.push({ creatorId: input.creatorId })
+
+    if (input.technology) {
+      conditions.push(
+        Sequelize.where(
+          Sequelize.fn(
+            'JSON_CONTAINS',
+            Sequelize.col('technologies'),
+            JSON.stringify(input.technology),
+          ),
+          1,
+        ),
+      )
+    }
+
+    if (input.domain) {
+      conditions.push(this.buildDomainCondition(input.domain))
+    }
+
+    if (input.search) {
+      conditions.push({
+        [Op.or]: [
+          { title: { [Op.like]: `%${input.search}%` } },
+          { description: { [Op.like]: `%${input.search}%` } },
+        ],
+      })
+    }
+
+    return conditions.length > 0 ? { [Op.and]: conditions } : {}
+  }
+
+  private buildDomainCondition(domain: CourseDomain): WhereOptions {
+    const containsTechnology = (technology: string) =>
+      Sequelize.where(
+        Sequelize.fn(
+          'JSON_CONTAINS',
+          Sequelize.col('technologies'),
+          JSON.stringify(technology),
+        ),
+        1,
+      )
+
+    if (domain === 'data') return containsTechnology('Data & IA')
+    if (domain === 'design') return containsTechnology('Design UI/UX')
+    if (domain === 'productivite') return containsTechnology('Productivité')
+
+    const excludesTechnology = (technology: string) =>
+      Sequelize.where(
+        Sequelize.fn(
+          'COALESCE',
+          Sequelize.fn(
+            'JSON_CONTAINS',
+            Sequelize.col('technologies'),
+            JSON.stringify(technology),
+          ),
+          0,
+        ),
+        0,
+      )
+
     return {
-      ...(input.status ? { status: input.status } : {}),
-      ...(input.level ? { level: input.level } : {}),
-      ...(input.creatorId ? { creatorId: input.creatorId } : {}),
-      ...(input.technology
-        ? {
-            [Op.and]: Sequelize.where(
-              Sequelize.fn(
-                'JSON_CONTAINS',
-                Sequelize.col('technologies'),
-                JSON.stringify(input.technology),
-              ),
-              1,
-            ),
-          }
-        : {}),
-      ...(input.search
-        ? {
-            [Op.or]: [
-              { title: { [Op.like]: `%${input.search}%` } },
-              { description: { [Op.like]: `%${input.search}%` } },
-            ],
-          }
-        : {}),
+      [Op.and]: [
+        excludesTechnology('Data & IA'),
+        excludesTechnology('Design UI/UX'),
+        excludesTechnology('Productivité'),
+      ],
     }
   }
 

@@ -22,7 +22,7 @@ import {
 } from '../../components/ui'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import type { Pagination as PaginationData } from '../../entities/api'
-import type { Course, CourseLevel, CourseTrack } from '../../entities/course'
+import type { Course, CourseDomain, CourseLevel, CourseTrack } from '../../entities/course'
 import { getCourses } from '../../services/course.service'
 import './CoursesCatalog.css'
 
@@ -30,6 +30,14 @@ const PER_PAGE = 6
 
 type LevelFilter = CourseLevel | 'all'
 type TrackFilter = CourseTrack | 'all'
+type DomainFilter = CourseDomain | 'all'
+
+const DOMAIN_LABELS: Record<CourseDomain, string> = {
+  web: 'Développement web',
+  data: 'Data & IA',
+  design: 'Design & UX',
+  productivite: 'Productivité',
+}
 
 const LEVEL_OPTIONS: Array<{ value: LevelFilter; label: string }> = [
   { value: 'all', label: 'Tous' },
@@ -85,6 +93,10 @@ function isCourseLevel(value: string | null): value is CourseLevel {
 
 function isCourseTrack(value: string | null): value is CourseTrack {
   return value === 'frontend' || value === 'backend' || value === 'fullstack' || value === 'mobile'
+}
+
+function isCourseDomain(value: string | null): value is CourseDomain {
+  return value === 'web' || value === 'data' || value === 'design' || value === 'productivite'
 }
 
 function estimatedHours(course: Course): number {
@@ -143,6 +155,8 @@ export function CoursesCatalog() {
   const level: LevelFilter = isCourseLevel(levelParam) ? levelParam : 'all'
   const trackParam = searchParams.get('track')
   const track: TrackFilter = isCourseTrack(trackParam) ? trackParam : 'all'
+  const domainParam = searchParams.get('domain')
+  const domain: DomainFilter = isCourseDomain(domainParam) ? domainParam : 'all'
   const technology = searchParams.get('technology') ?? ''
   const requestedPage = Number.parseInt(searchParams.get('page') ?? '1', 10)
   const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1
@@ -195,6 +209,7 @@ export function CoursesCatalog() {
           level: level === 'all' ? undefined : level,
           track: track === 'all' ? undefined : track,
           technology: technology || undefined,
+          domain: domain === 'all' ? undefined : domain,
         },
         controller.signal,
       )
@@ -219,7 +234,7 @@ export function CoursesCatalog() {
       active = false
       controller.abort()
     }
-  }, [page, search, level, track, technology, reloadKey])
+  }, [page, search, level, track, technology, domain, reloadKey])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -265,6 +280,16 @@ export function CoursesCatalog() {
     })
   }
 
+  function handleDomainChange(nextDomain: DomainFilter) {
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous)
+      if (nextDomain === 'all') next.delete('domain')
+      else next.set('domain', nextDomain)
+      next.delete('page')
+      return next
+    })
+  }
+
   function handlePageChange(nextPage: number) {
     setSearchParams((previous) => {
       const next = new URLSearchParams(previous)
@@ -303,10 +328,15 @@ export function CoursesCatalog() {
       <div className="container catalog-content">
         <div className="catalog-toolbar">
           <div>
-            <h2>Tous les cours</h2>
+            <h2>{domain === 'all' ? 'Tous les cours' : DOMAIN_LABELS[domain]}</h2>
             <span className="catalog-toolbar__count">
               {loading ? 'Chargement…' : `${pagination?.total ?? 0} cours disponibles`}
             </span>
+            {domain !== 'all' && (
+              <Button variant="outline" size="sm" onClick={() => handleDomainChange('all')}>
+                Tout le catalogue
+              </Button>
+            )}
           </div>
           <div className="catalog-filters">
             <span className="catalog-filters__label">
