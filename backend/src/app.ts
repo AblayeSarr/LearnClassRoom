@@ -20,6 +20,7 @@ import { learningPathsRouter } from './modules/learning-paths/learning-path.rout
 import { enrollmentsRouter } from './modules/enrollments/enrollment.routes.js'
 import { livesRouter } from './modules/lives/live.routes.js'
 import { exercisesRouter } from './modules/exercises/exercise.routes.js'
+import { LiveKitService } from './modules/lives/livekit.service.js'
 import { questionsRouter } from './modules/quizzes/question.routes.js'
 import { quizzesRouter } from './modules/quizzes/quiz.routes.js'
 import { asyncHandler } from './shared/async-handler.js'
@@ -63,6 +64,25 @@ app.get(
   asyncHandler(async (_request, response) => {
     await sequelize.authenticate()
     return sendSuccess(response, { status: 'ok', database: 'reachable' })
+  }),
+)
+
+const livekit = new LiveKitService()
+
+app.get(
+  '/api/health/livekit',
+  asyncHandler(async (_request, response) => {
+    const configured = livekit.isConfigured()
+    const reachable = configured ? await livekit.checkReachable() : false
+
+    return sendSuccess(response, {
+      status: reachable ? 'ok' : 'degraded',
+      livekit: {
+        configured,
+        reachable,
+        url: livekit.getUrl(),
+      },
+    })
   }),
 )
 

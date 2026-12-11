@@ -12,27 +12,13 @@ export class LiveKitService {
    * La configuration est vérifiée uniquement lorsque le service est utilisé.
    */
   private getClient(): RoomServiceClient {
-    const {
-      LIVEKIT_URL,
-      LIVEKIT_API_KEY,
-      LIVEKIT_API_SECRET,
-    } = env
-
-    if (
-      !LIVEKIT_URL ||
-      !LIVEKIT_API_KEY ||
-      !LIVEKIT_API_SECRET
-    ) {
-      throw new ServiceUnavailableError(
-        'La configuration du service LiveKit est incomplète.',
-      )
-    }
+    this.assertConfigured()
 
     if (!this.client) {
       this.client = new RoomServiceClient(
-        LIVEKIT_URL,
-        LIVEKIT_API_KEY,
-        LIVEKIT_API_SECRET,
+        env.LIVEKIT_URL!,
+        env.LIVEKIT_API_KEY!,
+        env.LIVEKIT_API_SECRET!,
       )
     }
 
@@ -40,23 +26,58 @@ export class LiveKitService {
   }
 
   /**
+   * Indique si les trois variables LiveKit sont renseignées.
+   */
+  isConfigured(): boolean {
+    return Boolean(
+      env.LIVEKIT_URL &&
+        env.LIVEKIT_API_KEY &&
+        env.LIVEKIT_API_SECRET,
+    )
+  }
+
+  getUrl(): string | null {
+    return env.LIVEKIT_URL ?? null
+  }
+
+  /**
    * Vérifie que la configuration LiveKit est disponible.
    */
   assertConfigured(): void {
-    const {
-      LIVEKIT_URL,
-      LIVEKIT_API_KEY,
-      LIVEKIT_API_SECRET,
-    } = env
-
-    if (
-      !LIVEKIT_URL ||
-      !LIVEKIT_API_KEY ||
-      !LIVEKIT_API_SECRET
-    ) {
+    if (!this.isConfigured()) {
       throw new ServiceUnavailableError(
         'La configuration du service LiveKit est incomplète.',
       )
+    }
+  }
+
+  /**
+   * Vérifie que le serveur LiveKit répond (sans créer de salle).
+   * Utilisé par le diagnostic de santé.
+   */
+  async checkReachable(timeoutMs = 5000): Promise<boolean> {
+    if (!this.isConfigured()) {
+      return false
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    try {
+      const client = this.getClient()
+      const timeout = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(
+          () => reject(new Error('LiveKit timeout')),
+          timeoutMs,
+        )
+      })
+
+      await Promise.race([client.listRooms([]), timeout])
+
+      return true
+    } catch {
+      return false
+    } finally {
+      if (timer) clearTimeout(timer)
     }
   }
 
