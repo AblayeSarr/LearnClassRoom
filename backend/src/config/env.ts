@@ -6,7 +6,19 @@ const booleanString = z
   .default('false')
   .transform((value) => value === 'true')
 
-const optionalString = z.string().transform((value) => value || undefined).optional()
+const optionalString = z
+  .string()
+  .transform((value) => {
+    const trimmed = value.trim()
+    const unquoted =
+      (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'"))
+        ? trimmed.slice(1, -1).trim()
+        : trimmed
+
+    return unquoted || undefined
+  })
+  .optional()
 
 const trustProxy = z
   .union([z.literal('false'), z.string().regex(/^\d+$/)])

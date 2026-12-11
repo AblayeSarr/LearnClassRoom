@@ -55,9 +55,11 @@ export class LiveKitService {
    * Vérifie que le serveur LiveKit répond (sans créer de salle).
    * Utilisé par le diagnostic de santé.
    */
-  async checkReachable(timeoutMs = 5000): Promise<boolean> {
+  async checkReachable(
+    timeoutMs = 5000,
+  ): Promise<{ reachable: boolean; reason: string | null }> {
     if (!this.isConfigured()) {
-      return false
+      return { reachable: false, reason: 'configuration_incomplete' }
     }
 
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -73,12 +75,41 @@ export class LiveKitService {
 
       await Promise.race([client.listRooms([]), timeout])
 
-      return true
-    } catch {
-      return false
+      return { reachable: true, reason: null }
+    } catch (error) {
+      return { reachable: false, reason: this.describeError(error) }
     } finally {
       if (timer) clearTimeout(timer)
     }
+  }
+
+  /**
+   * Message d'erreur nettoyé (sans exposer les secrets) pour le diagnostic.
+   */
+  private describeError(error: unknown): string {
+    let message = ''
+
+    if (error instanceof Error) {
+      message = error.message
+    } else if (typeof error === 'object' && error !== null) {
+      const candidate = error as Record<string, unknown>
+      message = String(
+        candidate.message ??
+          candidate.code ??
+          candidate.status ??
+          JSON.stringify(candidate),
+      )
+    } else {
+      message = String(error)
+    }
+
+    for (const secret of [env.LIVEKIT_API_SECRET, env.LIVEKIT_API_KEY]) {
+      if (secret) {
+        message = message.split(secret).join('***')
+      }
+    }
+
+    return (message.slice(0, 300) || 'unknown_error')
   }
 
   /**

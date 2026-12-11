@@ -73,14 +73,17 @@ app.get(
   '/api/health/livekit',
   asyncHandler(async (_request, response) => {
     const configured = livekit.isConfigured()
-    const reachable = configured ? await livekit.checkReachable() : false
+    const check = configured
+      ? await livekit.checkReachable()
+      : { reachable: false, reason: 'configuration_incomplete' }
 
     return sendSuccess(response, {
-      status: reachable ? 'ok' : 'degraded',
+      status: check.reachable ? 'ok' : 'degraded',
       livekit: {
         configured,
-        reachable,
+        reachable: check.reachable,
         url: livekit.getUrl(),
+        reason: check.reason,
       },
     })
   }),
