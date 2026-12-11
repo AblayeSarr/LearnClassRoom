@@ -110,6 +110,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return
       }
 
+      applySession(session.user, session.tokens)
+
+      if (active) setIsLoading(false)
+
       try {
         let currentTokens = session.tokens
         let currentUser: User
@@ -123,13 +127,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           currentUser = await authService.me(currentTokens.access_token)
         }
 
-        if (!active) return
-
-        applySession(currentUser, currentTokens)
+        if (active) applySession(currentUser, currentTokens)
       } catch {
         if (active) clearSession()
-      } finally {
-        if (active) setIsLoading(false)
       }
     }
 

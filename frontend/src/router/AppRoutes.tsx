@@ -8,14 +8,40 @@ import { RequireAuth, GuestOnly, RequireRole } from './guards'
 import { getRoleHomePath } from './role'
 import { useAuth } from '../contexts/useAuth'
 
-import { Home } from '../pages/public/Home'
-import { About } from '../pages/public/About'
-import { CoursesCatalog } from '../pages/public/CoursesCatalog'
-import { CourseDetails } from '../pages/public/CourseDetails'
-import { LearningPaths } from '../pages/public/LearningPaths'
-import { LearningPathDetails } from '../pages/public/LearningPathDetails'
-import { NotFound } from '../pages/NotFound'
-import { PublicLive } from '../pages/live/PublicLive'
+const Home = lazy(() =>
+  import('../pages/public/Home').then((module) => ({ default: module.Home })),
+)
+const About = lazy(() =>
+  import('../pages/public/About').then((module) => ({ default: module.About })),
+)
+const CoursesCatalog = lazy(() =>
+  import('../pages/public/CoursesCatalog').then((module) => ({
+    default: module.CoursesCatalog,
+  })),
+)
+const CourseDetails = lazy(() =>
+  import('../pages/public/CourseDetails').then((module) => ({
+    default: module.CourseDetails,
+  })),
+)
+const LearningPaths = lazy(() =>
+  import('../pages/public/LearningPaths').then((module) => ({
+    default: module.LearningPaths,
+  })),
+)
+const LearningPathDetails = lazy(() =>
+  import('../pages/public/LearningPathDetails').then((module) => ({
+    default: module.LearningPathDetails,
+  })),
+)
+const NotFound = lazy(() =>
+  import('../pages/NotFound').then((module) => ({ default: module.NotFound })),
+)
+const PublicLive = lazy(() =>
+  import('../pages/live/PublicLive').then((module) => ({
+    default: module.PublicLive,
+  })),
+)
 
 const LiveRoom = lazy(() =>
   import('../pages/live/LiveRoom').then((module) => ({
@@ -23,29 +49,115 @@ const LiveRoom = lazy(() =>
   })),
 )
 
-import { Login } from '../pages/auth/Login'
-import { Register } from '../pages/auth/Register'
-import { ForgotPassword } from '../pages/auth/ForgotPassword'
-import { ResetPassword } from '../pages/auth/ResetPassword'
-import { VerifyEmail } from '../pages/auth/VerifyEmail'
-import { Profile } from '../pages/auth/Profile'
-import { Sessions } from '../pages/auth/Sessions'
-import { Settings } from '../pages/auth/Settings'
+const Login = lazy(() =>
+  import('../pages/auth/Login').then((module) => ({ default: module.Login })),
+)
+const Register = lazy(() =>
+  import('../pages/auth/Register').then((module) => ({
+    default: module.Register,
+  })),
+)
+const ForgotPassword = lazy(() =>
+  import('../pages/auth/ForgotPassword').then((module) => ({
+    default: module.ForgotPassword,
+  })),
+)
+const ResetPassword = lazy(() =>
+  import('../pages/auth/ResetPassword').then((module) => ({
+    default: module.ResetPassword,
+  })),
+)
+const VerifyEmail = lazy(() =>
+  import('../pages/auth/VerifyEmail').then((module) => ({
+    default: module.VerifyEmail,
+  })),
+)
+const Profile = lazy(() =>
+  import('../pages/auth/Profile').then((module) => ({
+    default: module.Profile,
+  })),
+)
+const Sessions = lazy(() =>
+  import('../pages/auth/Sessions').then((module) => ({
+    default: module.Sessions,
+  })),
+)
+const Settings = lazy(() =>
+  import('../pages/auth/Settings').then((module) => ({
+    default: module.Settings,
+  })),
+)
 
-import { LearnerDashboard } from '../pages/learner/LearnerDashboard'
-import { MyCourses } from '../pages/learner/MyCourses'
-import { LearnerLives } from '../pages/learner/LearnerLives'
-import { LearnerEndedLives } from '../pages/learner/LearnerEndedLives'
-import { QuizResults } from '../pages/learner/QuizResults'
-import { TeacherDashboard } from '../pages/teacher/TeacherDashboard'
-import { CourseManage } from '../pages/teacher/CourseManage'
-import { CourseEditor } from '../pages/teacher/CourseEditor'
-import { TeacherLives } from '../pages/teacher/TeacherLives'
-import { TeacherEndedLives } from '../pages/teacher/TeacherEndedLives'
-import { QuestionBank } from '../pages/teacher/QuestionBank'
-import { AdminDashboard } from '../pages/admin/AdminDashboard'
-import { AdminEndedLives } from '../pages/admin/AdminEndedLives'
-import { UsersPage } from '../pages/admin/UsersPage'
+const LearnerDashboard = lazy(() =>
+  import('../pages/learner/LearnerDashboard').then((module) => ({
+    default: module.LearnerDashboard,
+  })),
+)
+const MyCourses = lazy(() =>
+  import('../pages/learner/MyCourses').then((module) => ({
+    default: module.MyCourses,
+  })),
+)
+const LearnerLives = lazy(() =>
+  import('../pages/learner/LearnerLives').then((module) => ({
+    default: module.LearnerLives,
+  })),
+)
+const LearnerEndedLives = lazy(() =>
+  import('../pages/learner/LearnerEndedLives').then((module) => ({
+    default: module.LearnerEndedLives,
+  })),
+)
+const QuizResults = lazy(() =>
+  import('../pages/learner/QuizResults').then((module) => ({
+    default: module.QuizResults,
+  })),
+)
+const TeacherDashboard = lazy(() =>
+  import('../pages/teacher/TeacherDashboard').then((module) => ({
+    default: module.TeacherDashboard,
+  })),
+)
+const CourseManage = lazy(() =>
+  import('../pages/teacher/CourseManage').then((module) => ({
+    default: module.CourseManage,
+  })),
+)
+const CourseEditor = lazy(() =>
+  import('../pages/teacher/CourseEditor').then((module) => ({
+    default: module.CourseEditor,
+  })),
+)
+const TeacherLives = lazy(() =>
+  import('../pages/teacher/TeacherLives').then((module) => ({
+    default: module.TeacherLives,
+  })),
+)
+const TeacherEndedLives = lazy(() =>
+  import('../pages/teacher/TeacherEndedLives').then((module) => ({
+    default: module.TeacherEndedLives,
+  })),
+)
+const QuestionBank = lazy(() =>
+  import('../pages/teacher/QuestionBank').then((module) => ({
+    default: module.QuestionBank,
+  })),
+)
+const AdminDashboard = lazy(() =>
+  import('../pages/admin/AdminDashboard').then((module) => ({
+    default: module.AdminDashboard,
+  })),
+)
+const AdminEndedLives = lazy(() =>
+  import('../pages/admin/AdminEndedLives').then((module) => ({
+    default: module.AdminEndedLives,
+  })),
+)
+const UsersPage = lazy(() =>
+  import('../pages/admin/UsersPage').then((module) => ({
+    default: module.UsersPage,
+  })),
+)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -64,7 +176,14 @@ function RoleRedirect() {
 
 export function AppRoutes() {
   return (
-    <>
+    <Suspense
+      fallback={
+        <div className="app-loader">
+          <Spinner size={36} />
+          <span>Chargement…</span>
+        </div>
+      }
+    >
       <ScrollToTop />
       <Routes>
         <Route element={<PublicLayout />}>
@@ -144,6 +263,6 @@ export function AppRoutes() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </>
+    </Suspense>
   )
 }
