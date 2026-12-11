@@ -76,6 +76,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
+}
+
+.header-actions__guest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .theme-toggle {
@@ -147,6 +154,10 @@
 
 .mobile-nav {
   display: none;
+}
+
+.mobile-nav__cta {
+  color: var(--primary-600);
 }
 
 .site-footer {
@@ -570,6 +581,10 @@
     display: none;
   }
 
+  .header-actions__guest {
+    display: none;
+  }
+
   .mobile-menu-btn {
     display: grid;
   }
@@ -589,6 +604,7 @@
 
   .site-header__inner {
     min-height: var(--header-height);
+    gap: 12px;
   }
 
   .site-header.is-open .mobile-nav {
@@ -597,6 +613,10 @@
     left: 0;
     right: 0;
     box-shadow: var(--shadow-md);
+  }
+
+  .brand__text {
+    font-size: 15px;
   }
 
   .auth-shell {
@@ -647,6 +667,14 @@
 @media (max-width: 560px) {
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .site-header__inner {
+    gap: 8px;
+  }
+
+  .brand__text {
+    display: none;
   }
 
   .header-actions .user-chip span {

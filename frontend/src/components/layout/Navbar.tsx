@@ -62,14 +62,14 @@ export function Navbar() {
               <span>{user.name.split(' ')[0]}</span>
             </Link>
           ) : (
-            <>
+            <div className="header-actions__guest">
               <Link to="/login" className="btn btn--ghost btn--sm">
                 Connexion
               </Link>
               <Link to="/register" className="btn btn--primary btn--sm">
                 Commencer
               </Link>
-            </>
+            </div>
           )}
           <button
             type="button"
@@ -95,7 +95,7 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          {isAuthenticated && user && (
+          {isAuthenticated && user ? (
             <>
               <Link
                 to={getRoleHomePath(user.role)}
@@ -104,9 +104,33 @@ export function Navbar() {
               >
                 Mon espace
               </Link>
-              <button type="button" className="site-nav__link" onClick={handleLogout}>
+              <button
+                type="button"
+                className="site-nav__link"
+                onClick={() => {
+                  setOpen(false)
+                  void handleLogout()
+                }}
+              >
                 Déconnexion
               </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="site-nav__link"
+                onClick={() => setOpen(false)}
+              >
+                Connexion
+              </Link>
+              <Link
+                to="/register"
+                className="site-nav__link mobile-nav__cta"
+                onClick={() => setOpen(false)}
+              >
+                Créer un compte
+              </Link>
             </>
           )}
         </nav>
