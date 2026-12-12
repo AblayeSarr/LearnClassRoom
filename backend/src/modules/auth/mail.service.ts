@@ -32,6 +32,11 @@ export class SmtpMailService implements IMailService {
       host: env.MAIL_HOST,
       port: env.MAIL_PORT,
       secure: env.MAIL_SECURE,
+      // Un serveur SMTP injoignable ne doit pas laisser une requête pendue
+      // jusqu'au timeout TCP du système (parfois plusieurs minutes).
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
       ...(env.MAIL_USER
         ? { auth: { user: env.MAIL_USER, pass: env.MAIL_PASSWORD ?? '' } }
         : {}),

@@ -84,7 +84,15 @@ export class AuthService {
       context,
       user.email,
     )
-    await this.mail.sendEmailVerification(user, verificationToken)
+    // Ne jamais bloquer l'inscription sur la disponibilité du SMTP : le compte
+    // est déjà créé et l'utilisateur peut renvoyer le lien si besoin. Un envoi
+    // synchrone ferait pendre la requête tant que le serveur mail ne répond pas.
+    void this.mail.sendEmailVerification(user, verificationToken).catch((error) => {
+      logger.warn(
+        { error, userId: user.id },
+        'Impossible d’envoyer l’email de vérification à l’inscription.',
+      )
+    })
     const tokens = await this.issueTokens(user, context)
     await this.recordAudit('auth.registered', 'success', user.id, user.email, context)
 
@@ -310,7 +318,17 @@ export class AuthService {
       context,
       user.email,
     )
-    await this.mail.sendEmailVerification(user, rawToken)
+    try {
+      await this.mail.sendEmailVerification(user, rawToken)
+    } catch (error) {
+      logger.warn(
+        { error, userId: user.id },
+        'Impossible d’envoyer l’email de vérification.',
+      )
+      throw new BadRequestError(
+        "L'envoi de l'e-mail de vérification a échoué. Réessayez dans quelques instants.",
+      )
+    }
     await this.recordAudit('auth.email.verification_requested', 'success', user.id, user.email, context)
     return {
       message: 'Un nouveau lien de vérification a été envoyé.',
@@ -357,7 +375,12 @@ export class AuthService {
       context,
       updated.email,
     )
-    await this.mail.sendEmailVerification(updated, rawToken)
+    void this.mail.sendEmailVerification(updated, rawToken).catch((error) => {
+      logger.warn(
+        { error, userId: user.id },
+        'Impossible d’envoyer l’email de vérification après changement d’adresse.',
+      )
+    })
     await this.recordAudit('auth.email.changed', 'success', user.id, updated.email, context)
     return {
       user: updated.toSafeJSON(),
