@@ -35,15 +35,18 @@ app.set('trust proxy', env.TRUST_PROXY)
 app.use(requestId)
 app.use(pinoHttp({ logger }))
 app.use(helmet())
-const allowedOrigins = env.FRONTEND_URL.split(',').map((value) => value.trim()).filter(Boolean)
+const allowedOrigins = env.FRONTEND_URL.split(',')
+  .map((value) => value.trim().replace(/\/+$/, ''))
+  .filter(Boolean)
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
         callback(null, true)
         return
       }
-      callback(new Error('Origin not allowed by CORS'))
+      logger.warn({ origin, allowedOrigins }, 'Origine refusée par CORS')
+      callback(null, false)
     },
     credentials: true,
   }),
